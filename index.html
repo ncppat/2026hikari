@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>看懂越丞的心理與智能評估報告｜家庭閱讀說明簡報</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic & status tints */
+      --positive: #2e7d4f;
+      --positive-tint: #e3f1e9;
+      --warning: #b86e00;
+      --warning-tint: #fcf3e3;
+      --warning-ink: #7a4700;
+      --error-tint: #fbeae9;
+      --focus: #0f7c8a;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts (Noto Sans TC first for zh-Hant-TW legibility) */
+      --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans TC', 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Type scale (Narrative, tailored for effortless reading) */
+      --display-size: clamp(1.875rem, 1.35rem + 2.1vw, 2.75rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 2rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: static !important;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page shell */
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .band {
+      padding: var(--space-2xl) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .band-wash {
+      background-color: var(--surface-container-low);
+    }
+    .band:last-of-type {
+      border-bottom: none;
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+      text-transform: none;
+      margin: 0 0 var(--space-sm) 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    h1.title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      letter-spacing: 0;
+    }
+
+    h3.subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.275rem);
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 0 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-family: 'Figtree', var(--font-headline);
+    }
+
+    /* Quick navigation bar inside intro */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    /* Status cards (Vitals treatment 1) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .status-card[data-status="ok"] {
+      border-left-color: var(--tertiary);
+    }
+    .status-card[data-status="watch"] {
+      border-left-color: var(--warning);
+    }
+    .status-card[data-status="alert"] {
+      border-left-color: var(--error);
+    }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .kpi-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Reassurance chips (Vitals treatment 4) */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--positive-tint);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="watch"] {
+      background: var(--warning-tint);
+      color: var(--warning-ink);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    /* Callout box */
+    .callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      color: var(--on-primary-container);
+      margin-top: var(--space-lg);
+    }
+    .callout[data-tone="ok"] {
+      background: var(--positive-tint);
+      border-left-color: var(--tertiary);
+      color: var(--secondary);
+    }
+    .callout-title {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs) 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Diagnosis banner */
+    .diagnosis-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .diagnosis-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    /* Collapsible details for certificate & raw tables */
+    details.record-drawer {
+      margin-top: var(--space-lg);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    details.record-drawer summary {
+      cursor: pointer;
+      padding: var(--space-md) var(--space-lg);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      background: var(--surface-container-low);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 48px;
+    }
+    details.record-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+    details.record-drawer summary:hover {
+      background: var(--surface-container);
+    }
+    .drawer-body {
+      padding: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Meta grid inside certificate drawer */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .meta-item {
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .meta-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+    .meta-val {
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+
+    /* Interactive 2-column split (for WISC-V and CASD-C) */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    .panel-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    /* WISC-V Interactive Chart Bars */
+    .wisc-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+      align-items: center;
+    }
+    .legend-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .swatch-box {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .swatch-band {
+      background: var(--positive-tint);
+      border: 1px solid var(--tertiary);
+    }
+    .swatch-high {
+      background: var(--primary);
+    }
+    .swatch-mid {
+      background: var(--data-3);
+    }
+
+    .wisc-row-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-sm);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-xs) var(--space-md);
+      align-items: center;
+      min-height: 48px;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .wisc-row-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .wisc-row-btn[aria-pressed="true"] {
+      background: var(--surface-container);
+      box-shadow: inset 4px 0 0 var(--primary);
+      border-color: var(--primary);
+    }
+    .wisc-row-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .wisc-row-score {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+    }
+    .wisc-bar-track {
+      grid-column: 1 / -1;
+      position: relative;
+      height: 22px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    /* Reference-range band (90-109 mapped onto 60-150 scale: (90-60)/90 = 33.3%, width (109-90)/90 = 21.1%) */
+    .wisc-ref-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 33.3%;
+      width: 21.1%;
+      background: var(--positive-tint);
+      border-left: 1px dashed var(--tertiary);
+      border-right: 1px dashed var(--tertiary);
+    }
+    .wisc-bar-fill {
+      position: relative;
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .wisc-bar-fill[data-tier="mid"] {
+      background: var(--data-3);
+    }
+    .wisc-bar-fill[data-tier="mid-high"] {
+      background: var(--tertiary);
+    }
+
+    /* Reason selector tabs (4 reasons why daily life feels different) */
+    .reason-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .reason-btn {
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .reason-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .reason-btn[aria-selected="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--primary);
+    }
+    .reason-num {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .reason-label {
+      font-weight: 700;
+      font-size: var(--body-size);
+      line-height: 1.4;
+    }
+
+    .reason-detail-box {
+      margin-top: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .reason-example-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Segmented toggle buttons */
+    .segment-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      margin-top: var(--space-md);
+    }
+    .segment-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .segment-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .segment-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-container-low);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* CASD-C interactive cards */
+    .casd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .casd-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .casd-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .casd-pct {
+      font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .casd-list {
+      margin: var(--space-xs) 0 0 0;
+      padding-left: 1.25rem;
+      color: var(--on-surface);
+    }
+    .casd-list li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* CBCL range bars */
+    .cbcl-meter {
+      display: grid;
+      grid-template-columns: minmax(110px, 140px) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .cbcl-meter:last-child {
+      border-bottom: none;
+    }
+    .cbcl-track {
+      position: relative;
+      height: 18px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .cbcl-safe-zone {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 60%;
+      background: var(--positive-tint);
+      border-right: 2px dashed var(--tertiary);
+    }
+    .cbcl-fill {
+      position: relative;
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+    }
+
+    /* Scenario guide interactive switcher */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .compare-card {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--card-border);
+    }
+    .compare-card.is-hard {
+      background: var(--warning-tint);
+      border-left: var(--status-bar-width) solid var(--warning);
+    }
+    .compare-card.is-helpful {
+      background: var(--positive-tint);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+    }
+    .compare-tag {
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Strategy cards */
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .strategy-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Container query example */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    @container (max-width: 520px) {
+      .reason-detail-box,
+      .scenario-grid,
+      .diagnosis-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .container {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .band {
+        padding: var(--space-xl) 0;
+      }
+      .split-grid,
+      .diagnosis-panel,
+      .reason-detail-box,
+      .scenario-grid {
+        grid-template-columns: 1fr;
+      }
+      .cbcl-meter {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 1. 標題與總覽 -->
+    <header class="band">
+      <div class="container">
+        <p class="kicker">
+          <i data-lucide="file-heart" aria-hidden="true" width="18" height="18"></i>
+          臺北市立聯合醫院（仁愛院區）｜心理與智能綜合評估報告白話說明
+        </p>
+        <h1 class="title">看懂越丞的評估報告：聰明、有想法，但需要多一點理解與引導</h1>
+        <p class="lede">
+          游越丞今年 9 歲 2 個月、小學三年級。這份報告是醫院幫我們整理出來的「孩子成長說明書」，讓我們更明白他在哪些地方表現得非常優秀，又在哪些日常小細節需要大人換個方式陪他練習。
+        </p>
+
+        <nav class="chapter-nav" aria-label="閱讀章節導覽">
+          <a class="nav-pill" href="#sec-diagnosis">一、醫院診斷與總結</a>
+          <a class="nav-pill" href="#sec-gap">二、為什麼很聰明卻常卡關</a>
+          <a class="nav-pill" href="#sec-attention">三、注意力與好動測驗</a>
+          <a class="nav-pill" href="#sec-casd">四、人際互動與亞斯伯格特質</a>
+          <a class="nav-pill" href="#sec-cbcl">五、令人放心的情緒行為檢查</a>
+          <a class="nav-pill" href="#sec-guide">六、平常怎麼陪伴最有效</a>
+        </nav>
+
+        <!-- 四張關鍵指標卡 -->
+        <div class="kpi-grid">
+          <div class="status-card" data-status="ok">
+            <span class="kpi-label">整體智能表現 (FSIQ)</span>
+            <span class="kpi-value num">125 <small style="font-size: 0.6em; font-weight: 700;">(PR 95)</small></span>
+            <span class="kpi-note">落在<strong>很高範圍</strong>，整體理解與思考能力勝過約 95% 同齡孩子。</span>
+          </div>
+          <div class="status-card" data-status="ok">
+            <span class="kpi-label">最強項：語文理解 (VCI)</span>
+            <span class="kpi-value num">136 <small style="font-size: 0.6em; font-weight: 700;">(PR 99)</small></span>
+            <span class="kpi-note">落在<strong>非常高範圍</strong>，詞彙與抽象思考非常突出。</span>
+          </div>
+          <div class="status-card" data-status="watch">
+            <span class="kpi-label">生活挑戰所在</span>
+            <span class="kpi-value" style="font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);">注意穩定度與人際規則</span>
+            <span class="kpi-note">醫院確認為「亞斯伯格症」與「注意力不足過動症（混合型）」。</span>
+          </div>
+          <div class="status-card" data-status="ok">
+            <span class="kpi-label">品行與情緒基礎 (CBCL)</span>
+            <span class="kpi-value" style="font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);">全數在正常範圍</span>
+            <span class="kpi-note">沒有攻擊、違規或嚴重退縮等問題，生活底子很穩。</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. 醫院診斷與總結 -->
+    <section id="sec-diagnosis" class="band band-wash">
+      <div class="container">
+        <p class="kicker">一、醫院診斷與總結</p>
+        <h2 class="section-title">醫師給出的明確方向，是為了幫孩子找到合適的方法</h2>
+        <p>
+          經過民國 115 年 10 月與 11 月兩次門診看診，以及 11 月 3 日一整套專業心理測驗與電腦測試後，醫師綜合開立了診斷證明書，確認兩個主要狀況：
+        </p>
+
+        <div class="diagnosis-panel card-wrapper">
+          <div>
+            <h3 class="subhead">診斷證明書記載病名</h3>
+            <div class="diagnosis-tags">
+              <span class="chip" data-status="info">亞斯伯格症</span>
+              <span class="chip" data-status="info">注意力不足過動症，混合型</span>
+            </div>
+            <p style="margin-top: var(--space-md);">
+              簡單來說：<strong>「注意力不足過動症」</strong>讓他比較容易分心、拖延、等不及或話多；<strong>「亞斯伯格症」</strong>則是他天生思考比較專注在自己喜歡的事物上、對環境順序比較執著，也比較看不懂團體裡沒明說的社交規矩。兩者都不是孩子「學壞」或「故意調皮」。
+            </p>
+          </div>
+          <div class="panel-card">
+            <h3 class="subhead" style="font-size: var(--body-size);">從小到大的成長背景</h3>
+            <p style="font-size: var(--label-size); color: var(--on-surface-variant);">
+              越丞足月自然產，走路和說話都正常。幼稚園時就比較坐不住、難照指令做事，曾於 111 年與 113 年在聯合醫院中興院區評估為「發展遲緩」與「亞斯伯格症特質」，並上過一年的心理早療課程。小學一、二年級因為老師管得比較寬鬆，狀況不明顯；升上三年級後功課與規矩變多，這些困難才又被注意到。
+            </p>
+          </div>
+        </div>
+
+        <details class="record-drawer">
+          <summary>
+            <span>點這裡展開：查看醫院診斷證明書與基本資料明細</span>
+            <i data-lucide="chevron-down" aria-hidden="true" width="20" height="20"></i>
+          </summary>
+          <div class="drawer-body">
+            <div class="meta-grid">
+              <div class="meta-item">
+                <div class="meta-label">醫院與科別</div>
+                <div class="meta-val">臺北市立聯合醫院（仁愛院區）精神科</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">個案基本資料</div>
+                <div class="meta-val">游越丞（男，民國 106 年 9 月 28 日生，9 歲 2 個月）</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">就讀學校</div>
+                <div class="meta-val">江翠國小三年級</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">病歷號與證明字號</div>
+                <div class="meta-val num">病歷號 76001020｜診字第 FAF1351614960001 號</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">門診與衡鑑日期</div>
+                <div class="meta-val">門診：115/10/07、115/11/25（共 2 次）<br>心理衡鑑：115/11/03｜開立日期：115/11/25</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">醫療與評估團隊</div>
+                <div class="meta-val">診治醫師：陳苡芃（醫字第 046982 號）<br>心理師：彭鐘行、實習心理師：劉子熒｜院長：王智弘</div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 3. 核心解答：為什麼智力高，生活卻常跟一般孩子不同？ -->
+    <section id="sec-gap" class="band reveal">
+      <div class="container">
+        <p class="kicker">二、大家最常有的疑問</p>
+        <h2 class="section-title">為什麼智力測驗分數這麼高，日常生活中卻讓人感覺和一般同齡孩子差這麼多？</h2>
+        <p>
+          很多家人看到「全量表智商 125、語文理解 136」時會很納悶：既然這麼聰明，為什麼叫他翻課本或去刷牙會拖拖拉拉、考試寫不完，有時候脾氣又上來？<strong>答案藏在「各項能力的落差」與「大腦控管節奏」裡。</strong>
+        </p>
+
+        <div class="split-grid">
+          <!-- 左側：WISC-V 五大指數互動圖表 -->
+          <div class="panel-card">
+            <h3 class="subhead">魏氏兒童智力測驗 (WISC-V) 五大能力比較</h3>
+            <p style="font-size: var(--label-size); color: var(--on-surface-variant);">
+              請點選下方任一項目，查看這項能力在生活中的意義。綠色底帶代表「一般同齡孩子的中等平均區間（90–109 分）」。
+            </p>
+            <div class="wisc-legend">
+              <span class="legend-swatch"><span class="swatch-box swatch-band"></span>同齡中等平均區間 (90–109)</span>
+              <span class="legend-swatch"><span class="swatch-box swatch-high"></span>高／非常高範圍</span>
+              <span class="legend-swatch"><span class="swatch-box swatch-mid"></span>中等範圍</span>
+            </div>
+
+            <div id="wisc-bars-container">
+              <!-- 由 JS 產生確保互動同步 -->
+            </div>
+          </div>
+
+          <!-- 右側：即時白話說明面板 -->
+          <div class="status-card" id="wisc-detail-card" style="box-shadow: var(--card-lift);">
+            <span class="kpi-label" id="wisc-detail-kicker">點擊左側能力項目查看解讀</span>
+            <h3 class="subhead" id="wisc-detail-title" style="margin-top: var(--space-xs);">語文理解指數 (VCI)：136 分（PR 99，非常高）</h3>
+            <div class="diagnosis-tags" style="margin-bottom: var(--space-sm);">
+              <span class="chip" data-status="info" id="wisc-detail-ci">95% 信賴區間：125–141</span>
+              <span class="chip" id="wisc-detail-sub">類同 15｜詞彙 17</span>
+            </div>
+            <p id="wisc-detail-desc">
+              這是越丞最強的天賦。他的詞彙量與抽象理解力勝過 99% 的同齡孩子，非常會表達自己有興趣的知識（例如大自然或科學），聽得懂很深的大道理。
+            </p>
+            <div class="reason-example-box" style="margin-top: var(--space-sm);">
+              <strong style="font-size: var(--label-size); color: var(--primary);">和日常表現的連結：</strong>
+              <p id="wisc-detail-life" style="font-size: var(--label-size); margin-top: var(--space-xs);">
+                因為太擅長講自己的想法，對話時常常停不下來，一直講自己想講的內容，反而較難配合別人一來一往地聊天。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 四大原因揭密切換 -->
+        <h3 class="subhead" style="margin-top: var(--space-2xl);">四大原因：聰明孩子在生活裡卡關的真實面貌</h3>
+        <p style="color: var(--on-surface-variant);">點擊下面四張卡片，一步步看懂生活裡的每個狀況是怎麼來的：</p>
+
+        <div class="reason-tabs" role="tablist" aria-label="四大日常落差原因">
+          <button type="button" class="reason-btn" role="tab" aria-selected="true" onclick="selectReason(0, this)">
+            <span class="reason-num">原因 1｜內在能力落差</span>
+            <span class="reason-label">腦袋想得飛快，手腳卻跟不上</span>
+          </button>
+          <button type="button" class="reason-btn" role="tab" aria-selected="false" onclick="selectReason(1, this)">
+            <span class="reason-num">原因 2｜注意力與衝動</span>
+            <span class="reason-label">容易被吸走、等不及、話停不下來</span>
+          </button>
+          <button type="button" class="reason-btn" role="tab" aria-selected="false" onclick="selectReason(2, this)">
+            <span class="reason-num">原因 3｜社交與情緒適應</span>
+            <span class="reason-label">看不懂隱性規則、對變動容易激動</span>
+          </button>
+          <button type="button" class="reason-btn" role="tab" aria-selected="false" onclick="selectReason(3, this)">
+            <span class="reason-num">原因 4｜三年級環境轉變</span>
+            <span class="reason-label">低年級靠聰明撐過，小三規矩變多了</span>
+          </button>
+        </div>
+
+        <div class="card-wrapper">
+          <div class="reason-detail-box" id="reason-detail-panel" role="tabpanel">
+            <div>
+              <h4 class="subhead" id="reason-panel-title" style="color: var(--primary);">1. 內在能力落差：想得快，但手眼執行速度是一般水準</h4>
+              <p id="reason-panel-body">
+                越丞的「語文理解」高達 136 分（PR 99）、「流體推理」123 分（PR 94），但「工作記憶」是 109 分（PR 73），「處理速度」是 97 分（PR 42）。這兩者之間有非常大的落差！就像一台裝了頂級高速晶片、但印表機速度只有一般水準的電腦——腦袋早已想到很遠的地方，但手寫答案、抄寫、或快速掃描考卷的能力只跟一般同學差不多。
+              </p>
+            </div>
+            <div class="reason-example-box">
+              <strong style="font-size: var(--label-size); color: var(--on-surface);">報告裡看到的真實生活情形：</strong>
+              <ul class="casd-list" id="reason-panel-examples" style="font-size: var(--label-size);">
+                <li>上課覺得沒興趣的科目很無聊，乾脆在位子上往後翻課本、做自己想做的事。</li>
+                <li>考試時因為動作和手寫節奏跟不上思考，反而出現<strong>考卷寫不完</strong>的情形。</li>
+                <li>做智力測驗時，遇到難題堅持度很高，但也會忍不住想提前翻頁看後面還有幾題。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 注意力與過動衝動測驗 -->
+    <section id="sec-attention" class="band band-wash reveal">
+      <div class="container">
+        <p class="kicker">三、注意力與過動衝動評估</p>
+        <h2 class="section-title">不是故意不專心，而是「等待時警覺度容易掉下來」</h2>
+        <p>
+          醫院用了兩種方法檢查越丞的注意力：一種是讓孩子親自上機做<strong>電腦化持續性注意力測驗 (CPT-3)</strong>，另一種是請爸爸依據平時生活填寫 <strong>K-9 ADHD-S 行為篩選量表</strong>。
+        </p>
+
+        <div class="segment-group" role="group" aria-label="切換注意力測驗結果">
+          <button type="button" class="segment-btn" id="btn-cpt" aria-pressed="true" onclick="switchAttentionView('cpt')">電腦實測表現 (CPT-3)</button>
+          <button type="button" class="segment-btn" id="btn-k9" aria-pressed="false" onclick="switchAttentionView('k9')">家長日常觀察 (K-9 ADHD-S)</button>
+        </div>
+
+        <!-- CPT-3 面板 -->
+        <div id="panel-cpt" style="margin-top: var(--space-lg);">
+          <div class="kpi-grid" style="margin-top: 0;">
+            <div class="status-card" data-status="ok">
+              <span class="kpi-label">從頭到尾的續航力</span>
+              <span class="kpi-value" style="font-size: var(--subhead-size);">未見明顯異常</span>
+              <span class="kpi-note">作答屬於「平衡型」，從測驗前段到後段反應沒有越來越慢（Block Change T=40），代表只要有刺激出現，他能維持基本續航力。</span>
+            </div>
+            <div class="status-card" data-status="watch">
+              <span class="kpi-label">注意力的穩定度</span>
+              <span class="kpi-value" style="font-size: var(--subhead-size);">速度波動大、難維持警覺</span>
+              <span class="kpi-note">速度標準差 (HRT SD T=79) 遠高平均，尤其當畫面等比較久才出題時 (ISI Change T=68)，反應就會明顯慢下來。</span>
+            </div>
+            <div class="status-card" data-status="watch">
+              <span class="kpi-label">急躁與重複按鍵</span>
+              <span class="kpi-value" style="font-size: var(--subhead-size);">重複性反應遠高平均 (T=90)</span>
+              <span class="kpi-note">螢幕還沒出現字母就先按空白鍵，或發現按錯時忍不住一直連按，情緒會顯得有點不耐煩。</span>
+            </div>
+          </div>
+
+          <details class="record-drawer">
+            <summary>
+              <span>點這裡展開：查看 CPT-3 電腦測驗完整數據表</span>
+              <i data-lucide="chevron-down" aria-hidden="true" width="20" height="20"></i>
+            </summary>
+            <div class="drawer-body">
+              <div class="table-wrap" style="margin-top: 0;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>測量項目</th>
+                      <th>T 分數</th>
+                      <th>報告指標</th>
+                      <th>白話意思</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>區辨能力 (d')</td>
+                      <td class="num">63</td>
+                      <td><span class="chip" data-status="watch">高於平均</span></td>
+                      <td>分辨「該按」與「不該按」的精準度比同齡弱一點。</td>
+                    </tr>
+                    <tr>
+                      <td>漏按 (Omission)／錯按 (Commission)</td>
+                      <td class="num">57 / 59</td>
+                      <td><span class="chip" data-status="info">略高於平均</span></td>
+                      <td>偶爾漏按或不小心錯按，但不算嚴重衝動。</td>
+                    </tr>
+                    <tr>
+                      <td>重複性反應 (Perseveration)</td>
+                      <td class="num">90</td>
+                      <td><span class="chip" data-status="alert">遠高平均</span></td>
+                      <td>出現沒看清就搶按、或按錯時著急連按很多下的情形。</td>
+                    </tr>
+                    <tr>
+                      <td>反應時間 (HRT)／標準差 (HRT SD)</td>
+                      <td class="num">58 / 79</td>
+                      <td><span class="chip" data-status="watch">稍慢／遠高平均</span></td>
+                      <td>整體出手不算快，但快的時候很快、慢的時候很慢，很不穩定。</td>
+                    </tr>
+                    <tr>
+                      <td>反應變動性 (Variability)</td>
+                      <td class="num">69</td>
+                      <td><span class="chip" data-status="watch">高於平均</span></td>
+                      <td>各個段落之間的作答速度起伏較大。</td>
+                    </tr>
+                    <tr>
+                      <td>各區段反應改變 (Block Change)</td>
+                      <td class="num">40</td>
+                      <td><span class="chip" data-status="ok">低於平均</span></td>
+                      <td>越到後面沒有越疲乏，持續性注意力大致能維持。</td>
+                    </tr>
+                    <tr>
+                      <td>刺激間隔變化 (HRT ISI Change)</td>
+                      <td class="num">68</td>
+                      <td><span class="chip" data-status="watch">高於平均</span></td>
+                      <td>等待時間一拉長，警覺度就下降、反應明顯變慢。</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- K-9 面板 -->
+        <div id="panel-k9" style="display: none; margin-top: var(--space-lg);">
+          <div class="panel-card">
+            <h3 class="subhead">K-9 ADHD-S 注意力缺陷過動症篩選量表（案父填寫）</h3>
+            <p style="font-size: var(--label-size); color: var(--on-surface-variant);">
+              這三個分數全都超過醫院的「切截標準線」，代表在日常生活中，注意力不集中與好動衝動的表現已經很明顯，支持 ADHD 的診斷。
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>分量表</th>
+                    <th>原始分數</th>
+                    <th>量表分數／商數</th>
+                    <th>百分等級 (PR)</th>
+                    <th>是否達標準線 (Cutoff)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>注意力缺陷</strong></td>
+                    <td class="num">149</td>
+                    <td class="num">量表分數 65</td>
+                    <td class="num">94</td>
+                    <td><span class="chip" data-status="watch">已達切截（標準 ≧ 137）</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>過動和衝動</strong></td>
+                    <td class="num">146</td>
+                    <td class="num">量表分數 70</td>
+                    <td class="num">98</td>
+                    <td><span class="chip" data-status="watch">已達切截（標準 ≧ 119）</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>全量表總評</strong></td>
+                    <td class="num">量表總和 135</td>
+                    <td class="num">ADHD-S 商數 126</td>
+                    <td class="num">96</td>
+                    <td><span class="chip" data-status="watch">已達切截（標準 ≧ 124）</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout" style="margin-top: var(--space-md);">
+              <div class="callout-title">心理師在現場親眼看到的樣子</div>
+              <p style="margin: 0; font-size: var(--label-size);">
+                心理師在和爸爸說明流程時，越丞等不及，拿著通知單和健保卡在心理師面前揮舞；做記憶測驗時會不時換位子；做圖形拼圖時，會想把方塊直接拼在題本上（提醒後會暫時配合，但下一題又再犯）；看到相似題目就聯想到自己的解謎遊戲，忍不住分心開始介紹玩法。這些都是「衝動難等待」與「容易被聯想拉走注意力」的具體表現。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 重點二：自閉症類群障礙檢核表 (CASD-C) 具體意義 -->
+    <section id="sec-casd" class="band reveal">
+      <div class="container">
+        <p class="kicker">四、認識「亞斯伯格症」特質（CASD-C 檢核表）</p>
+        <h2 class="section-title">總分 17 分（ASD 範圍）：他其實喜歡找人玩，只是不太懂「互動方法」</h2>
+        <p>
+          在自閉症類群障礙檢核表 (CASD-C) 中，越丞的總分是 <strong class="num">17 / 30 分</strong>（15 分以上屬於 ASD 範圍）。看到「自閉症類群」別緊張，在越丞身上，並不是我們以為的那種「不理人、活在自己世界」，而是下面這三個最突出的日常特質：
+        </p>
+
+        <!-- 三大重點項目白話解析卡（100% 忠實醫院觀察，無報告未提及字眼） -->
+        <div class="casd-grid">
+          <article class="casd-card">
+            <div class="casd-header">
+              <span class="chip" data-status="info">社會互動問題 (5/5 題)</span>
+              <span class="casd-pct num">100%</span>
+            </div>
+            <h3 class="subhead">想交朋友，但抓不到「沒說出口的規則」</h3>
+            <p style="font-size: var(--label-size); color: var(--on-surface-variant);">
+              他從小其實就喜歡和別人互動，會跟朋友一起玩、交換書看，並不是孤僻或討厭人群，真正的困難在於互動的技巧：
+            </p>
+            <ul class="casd-list" style="font-size: var(--label-size);">
+              <li><strong>難維持一來一往的對話：</strong>常一直講自己感興趣的話題，不太容易接別人的話往下聊。</li>
+              <li><strong>沒注意到團體裡的隱性規則：</strong>例如玩「鬼抓人」時，他只專心想著自己不要被抓而跑得很遠，沒留意大家都在互動。</li>
+              <li><strong>以為別人都會同意：</strong>曾在還沒先問過的情況下，就直接拿取老師或同學的物品。</li>
+            </ul>
+          </article>
+
+          <article class="casd-card">
+            <div class="casd-header">
+              <span class="chip" data-status="info">持續重複行為 (3/4 題)</span>
+              <span class="casd-pct num">75%</span>
+            </div>
+            <h3 class="subhead">喜歡照既定順序走，對喜歡的事非常專注</h3>
+            <p style="font-size: var(--label-size); color: var(--on-surface-variant);">
+              這代表他對生活變動的彈性比較小，而且興趣集中在少數幾樣他最熱愛的事物上：
+            </p>
+            <ul class="casd-list" style="font-size: var(--label-size);">
+              <li><strong>較難適應順序或計畫改變：</strong>只要生活習慣、事情順序被更改，或是原本約定好的事情沒做到，就會很不適應、容易發脾氣。</li>
+              <li><strong>興趣種類較集中、喜歡自己玩：</strong>非常熱愛大自然與科學知識，平時大部分時間也喜歡自己玩單機手遊、彈烏克麗麗。</li>
+            </ul>
+          </article>
+
+          <article class="casd-card">
+            <div class="casd-header">
+              <span class="chip" data-status="info">情緒困擾 (3/4 題)</span>
+              <span class="casd-pct num">75%</span>
+            </div>
+            <h3 class="subhead">情緒來得又急又強，好壞起伏都很大</h3>
+            <p style="font-size: var(--label-size); color: var(--on-surface-variant);">
+              他比較難辨識和調整自己的情緒狀態，無論遇到挫折還是超級開心的事，反應都會比較大：
+            </p>
+            <ul class="casd-list" style="font-size: var(--label-size);">
+              <li><strong>不順心時容易不耐煩：</strong>事情沒有照預期走、需要等待或感到挫折時，會出現強烈的負向情緒，當下很難靠安撫溝通立刻平復。</li>
+              <li><strong>碰到熱愛話題會過度興奮：</strong>接觸到大自然或科學內容時，會興奮到出現<strong>跺腳、發出聲音</strong>等激動表現，需要暫停休息一下才能冷靜。</li>
+            </ul>
+          </article>
+        </div>
+
+        <details class="record-drawer">
+          <summary>
+            <span>點這裡展開：查看 CASD-C 其餘三項分數與總分對照標準</span>
+            <i data-lucide="chevron-down" aria-hidden="true" width="20" height="20"></i>
+          </summary>
+          <div class="drawer-body">
+            <p style="font-size: var(--label-size); color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+              CASD-C 全量表總分判斷標準：小於 7 分為正常範圍；8–10 分為高風險群範圍；11–14 分為臨界範圍；15–30 分為 ASD 範圍（越丞總分 17 分）。
+            </p>
+            <div class="table-wrap" style="margin-top: 0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>CASD-C 六大類群</th>
+                    <th>原始分數</th>
+                    <th>得分百分比</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>社會互動問題</td>
+                    <td class="num">5 / 5</td>
+                    <td class="num"><strong>100%</strong></td>
+                  </tr>
+                  <tr>
+                    <td>持續重複行為</td>
+                    <td class="num">3 / 4</td>
+                    <td class="num"><strong>75%</strong></td>
+                  </tr>
+                  <tr>
+                    <td>情緒困擾</td>
+                    <td class="num">3 / 4</td>
+                    <td class="num"><strong>75%</strong></td>
+                  </tr>
+                  <tr>
+                    <td>注意力與安全問題</td>
+                    <td class="num">1 / 2</td>
+                    <td class="num">50%</td>
+                  </tr>
+                  <tr>
+                    <td>非典型溝通及發展</td>
+                    <td class="num">2 / 5</td>
+                    <td class="num">40%</td>
+                  </tr>
+                  <tr>
+                    <td>體覺困擾</td>
+                    <td class="num">3 / 10</td>
+                    <td class="num">30%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 6. CBCL/6-18：令人放心的好消息 -->
+    <section id="sec-cbcl" class="band band-wash reveal">
+      <div class="container">
+        <p class="kicker">五、全面情緒與行為檢核 (CBCL/6-18)</p>
+        <h2 class="section-title">非常令人放心的好消息：所有行為與情緒指標都落在「正常範圍」</h2>
+        <p>
+          看到醫院報告時，大家難免會擔心孩子是不是心理狀況很嚴重、或者以後會不會有偏差行為。在這份包含 10 多項指標的完整行為檢查中，<strong>越丞的成績全數都是「正常」</strong>，代表他心地善良、生活根基非常穩定。
+        </p>
+
+        <div class="panel-card" style="margin-top: var(--space-lg);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <h3 class="subhead" style="margin: 0;">三大總量尺檢核結果（T 分數 &lt; 60 為完全正常）</h3>
+            <span class="chip">全部落在正常綠燈區</span>
+          </div>
+
+          <div class="cbcl-meter">
+            <strong>內化問題總量尺</strong>
+            <div class="cbcl-track" aria-label="內化量尺 54 分，正常範圍">
+              <div class="cbcl-safe-zone" title="正常範圍 (60以下)"></div>
+              <div class="cbcl-fill" style="width: 54%;"></div>
+            </div>
+            <span class="num" style="font-weight: 700;">54 分（正常）</span>
+          </div>
+
+          <div class="cbcl-meter">
+            <strong>外化問題總量尺</strong>
+            <div class="cbcl-track" aria-label="外化量尺 55 分，正常範圍">
+              <div class="cbcl-safe-zone" title="正常範圍 (60以下)"></div>
+              <div class="cbcl-fill" style="width: 55%;"></div>
+            </div>
+            <span class="num" style="font-weight: 700;">55 分（正常）</span>
+          </div>
+
+          <div class="cbcl-meter">
+            <strong>整體問題總量尺</strong>
+            <div class="cbcl-track" aria-label="整體問題 53 分，正常範圍">
+              <div class="cbcl-safe-zone" title="正常範圍 (60以下)"></div>
+              <div class="cbcl-fill" style="width: 53%;"></div>
+            </div>
+            <span class="num" style="font-weight: 700;">53 分（正常）</span>
+          </div>
+
+          <p style="font-size: var(--label-size); color: var(--on-surface-variant); margin-top: var(--space-md);">
+            註：總量尺 T 分數 60–63 為邊緣臨床範圍、64 以上才達臨床異常範圍；越丞都在 53–55 分之間，非常安全。
+          </p>
+        </div>
+
+        <details class="record-drawer">
+          <summary>
+            <span>點這裡展開：查看 CBCL 八大分項與六大 DSM 導向量尺（全部正常）</span>
+            <i data-lucide="chevron-down" aria-hidden="true" width="20" height="20"></i>
+          </summary>
+          <div class="drawer-body">
+            <p style="font-size: var(--label-size); color: var(--on-surface-variant);">
+              下列細項量尺中，T 分數 65–69 為邊緣臨床範圍、70 以上才達臨床範圍。越丞全數低於 65 分，皆為正常範圍：
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>症候群分量尺項目</th>
+                    <th>T 分數</th>
+                    <th>範圍判定</th>
+                    <th>DSM 導向量尺項目</th>
+                    <th>T 分數</th>
+                    <th>範圍判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>焦慮／憂鬱</td>
+                    <td class="num">53</td>
+                    <td><span class="chip">正常</span></td>
+                    <td>情感問題</td>
+                    <td class="num">60</td>
+                    <td><span class="chip">正常</span></td>
+                  </tr>
+                  <tr>
+                    <td>退縮／憂鬱</td>
+                    <td class="num">54</td>
+                    <td><span class="chip">正常</span></td>
+                    <td>焦慮問題</td>
+                    <td class="num">51</td>
+                    <td><span class="chip">正常</span></td>
+                  </tr>
+                  <tr>
+                    <td>身體抱怨</td>
+                    <td class="num">57</td>
+                    <td><span class="chip">正常</span></td>
+                    <td>身體問題</td>
+                    <td class="num">61</td>
+                    <td><span class="chip">正常</span></td>
+                  </tr>
+                  <tr>
+                    <td>違反規範行為</td>
+                    <td class="num">50</td>
+                    <td><span class="chip">正常</span></td>
+                    <td>注意力缺陷／過動問題</td>
+                    <td class="num">60</td>
+                    <td><span class="chip">正常</span></td>
+                  </tr>
+                  <tr>
+                    <td>攻擊行為</td>
+                    <td class="num">57</td>
+                    <td><span class="chip">正常</span></td>
+                    <td>對立反抗問題</td>
+                    <td class="num">58</td>
+                    <td><span class="chip">正常</span></td>
+                  </tr>
+                  <tr>
+                    <td>社會問題</td>
+                    <td class="num">56</td>
+                    <td><span class="chip">正常</span></td>
+                    <td>品行問題</td>
+                    <td class="num">50</td>
+                    <td><span class="chip">正常</span></td>
+                  </tr>
+                  <tr>
+                    <td>思考問題</td>
+                    <td class="num">54</td>
+                    <td><span class="chip">正常</span></td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td>注意力問題</td>
+                    <td class="num">57</td>
+                    <td><span class="chip">正常</span></td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 7. 平常怎麼幫他？醫院三大建議與生活情境對照 -->
+    <section id="sec-guide" class="band reveal">
+      <div class="container">
+        <p class="kicker">六、給家人的日常陪伴小撇步</p>
+        <h2 class="section-title">用對方法，聰明的腦袋就能順暢發揮</h2>
+        <p>
+          針對越丞的狀況，醫院心理師與醫師提出了三項最核心的日常引導原則。這不需要很複雜的技巧，只要在家裡相處時稍微調整一下說話和互動的方式，孩子就會進步非常快：
+        </p>
+
+        <div class="strategy-grid">
+          <div class="strategy-card">
+            <div class="step-badge num">1</div>
+            <h3 class="subhead">拆小步驟、一次一指令、多給讚美</h3>
+            <p style="font-size: var(--label-size);">
+              把一件事拆成簡單具體的小步驟，<strong>一次只給一個指令</strong>。只要他完成其中一小步，就立刻口頭誇獎他或給個小鼓勵。累積成功經驗，比一次唸十句更能幫他建立好習慣。
+            </p>
+          </div>
+          <div class="strategy-card">
+            <div class="step-badge num">2</div>
+            <h3 class="subhead">陪他練人際、看懂別人的感受</h3>
+            <p style="font-size: var(--label-size);">
+              運用學校輔導資源或轉介心理治療，透過角色扮演、生活小情境模擬與聊天討論，一步步教他理解別人的想法與情緒，學會怎麼問過再拿物品、怎麼跟同學一來一往聊天與玩遊戲。
+            </p>
+          </div>
+          <div class="strategy-card">
+            <div class="step-badge num">3</div>
+            <h3 class="subhead">給他時間轉彎、學會幫情緒降溫</h3>
+            <p style="font-size: var(--label-size);">
+              遇到行程變動或太興奮、不耐煩時，給他多一點彈性與適應時間，允許他先暫停休息一下，等心情平復再繼續。平時也可以教他認識自己的情緒，一起找散步、深呼吸等能讓心情穩定的活動。
+            </p>
+          </div>
+        </div>
+
+        <!-- 互動生活情境模擬 -->
+        <div class="panel-card" style="margin-top: var(--space-xl); background: var(--surface-container-low);">
+          <h3 class="subhead">生活情境練習：換個方式說，效果大不同</h3>
+          <p style="font-size: var(--label-size); color: var(--on-surface-variant);">
+            點選下面三個家庭裡最常發生的情境，看看怎麼運用醫院建議的小技巧：
+          </p>
+
+          <div class="segment-group" role="group" aria-label="生活情境切換" style="background: var(--background);">
+            <button type="button" class="segment-btn" id="sc-btn-0" aria-pressed="true" onclick="selectScenario(0)">情境一：叫他去廁所刷牙</button>
+            <button type="button" class="segment-btn" id="sc-btn-1" aria-pressed="false" onclick="selectScenario(1)">情境二：沒問就拿別人的東西</button>
+            <button type="button" class="segment-btn" id="sc-btn-2" aria-pressed="false" onclick="selectScenario(2)">情境三：行程改順序或太興奮跺腳</button>
+          </div>
+
+          <div class="card-wrapper">
+            <div class="scenario-grid">
+              <div class="compare-card is-hard">
+                <div class="compare-tag" style="color: var(--warning-ink);">
+                  <i data-lucide="alert-circle" aria-hidden="true" width="18" height="18"></i>
+                  原本容易卡關的做法
+                </div>
+                <p id="sc-hard-text" style="margin: 0; font-size: var(--body-size);">
+                  一次交代整串事情：「快點去廁所刷牙洗臉，順便把毛巾掛好、書包收一收準備睡覺！」——他走過去路上會被家裡其他東西吸走注意力，東摸摸西看看，大人催越多他越容易煩躁拖延。
+                </p>
+              </div>
+
+              <div class="compare-card is-helpful">
+                <div class="compare-tag" style="color: var(--secondary);">
+                  <i data-lucide="check-circle-2" aria-hidden="true" width="18" height="18"></i>
+                  照醫院建議可以這樣做
+                </div>
+                <p id="sc-help-text" style="margin: 0; font-size: var(--body-size);">
+                  把步驟拆開，一次只給一個小指令：「越丞，現在先去拿牙刷喔！」等他拿好就立刻稱讚：「很棒！拿得很快！」再給下一個指令「現在擠牙膏開始刷牙」，用正向鼓勵陪他一步步完成。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 溫暖結尾 -->
+        <div class="callout" data-tone="ok" style="margin-top: var(--space-xl);">
+          <div class="callout-title">
+            <i data-lucide="sparkles" aria-hidden="true" width="20" height="20"></i>
+            給我們家越丞的一句話
+          </div>
+          <p style="margin: 0;">
+            越丞有著極高的語文天賦、清晰的推理能力，還有一顆對大自然與科學充滿熱情的心。當我們看懂了他「腦袋跑得快、手腳跟不上」以及「需要明確規則與一點休息空間」的特質，就能少一點生氣與誤會，多一點耐心與欣賞，陪著他穩穩長大。
+          </p>
+        </div>
+
+        <footer style="margin-top: var(--space-xl); padding-top: var(--space-md); border-top: 1px solid var(--outline-variant); font-size: var(--label-size); color: var(--on-surface-variant);">
+          資料來源：臺北市立聯合醫院（仁愛院區）精神科〈心理與智能綜合評估報告〉（衡鑑日期：民國 115 年 11 月 03 日）與〈診斷證明書〉（開立日期：民國 115 年 11 月 25 日，診字第 FAF1351614960001 號）。本頁面所有數據與說明皆忠實整理自原報告內容。
+        </footer>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const wiscData = [
+      {
+        id: `vci`,
+        name: `語文理解指數 (VCI)`,
+        score: 136,
+        pr: 99,
+        rangeLabel: `非常高範圍`,
+        tier: `high`,
+        ci: `95% 信賴區間：125–141`,
+        sub: `類同 15｜詞彙 17`,
+        desc: `這是越丞最強的天賦。他的詞彙量與抽象理解力勝過 99% 的同齡孩子，非常會表達自己有興趣的知識（例如大自然或科學），聽得懂很深的大道理。`,
+        life: `因為太擅長講自己的想法，對話時常常停不下來，一直講自己想講的內容，反而較難配合別人一來一往地聊天。`
+      },
+      {
+        id: `fri`,
+        name: `流體推理指數 (FRI)`,
+        score: 123,
+        pr: 94,
+        rangeLabel: `很高範圍`,
+        tier: `high`,
+        ci: `95% 信賴區間：114–129`,
+        sub: `矩陣推理 16｜圖形等重 12`,
+        desc: `他的邏輯思考、歸納規律與解題能力比絕大多數同齡孩子都強，遇到困難的推理題時堅持度很高，很喜歡動腦想辦法。`,
+        life: `做測驗或寫作業時，看到有趣的圖形就容易聯想到自己平時玩的解謎遊戲，忍不住分心開始跟旁邊的人分享遊戲玩法。`
+      },
+      {
+        id: `vsi`,
+        name: `視覺空間指數 (VSI)`,
+        score: 116,
+        pr: 86,
+        rangeLabel: `中上範圍`,
+        tier: `mid-high`,
+        ci: `95% 信賴區間：106–123`,
+        sub: `圖形設計 13｜視覺拼圖 13`,
+        desc: `他看圖形、拼圖以及空間概念的能力比一般同齡孩子略高一些，理解立體或圖像排列並不困難。`,
+        life: `做圖形方塊測驗時，他很想快點完成，甚至會想直接把方塊拼在題本畫面上；被提醒後雖能配合，但過一下又會忘記。`
+      },
+      {
+        id: `wmi`,
+        name: `工作記憶指數 (WMI)`,
+        score: 109,
+        pr: 73,
+        rangeLabel: `中等範圍`,
+        tier: `mid`,
+        ci: `95% 信賴區間：102–115`,
+        sub: `記憶廣度 11｜圖畫廣度 12`,
+        desc: `工作記憶就像是腦袋裡的「暫時記事本」。他記住剛聽到的指令並同時做事的能力屬於一般中等水準，跟他的語文聰明度（136 分）相比明顯低了一截。`,
+        life: `如果大人一次交代太多件事，他大腦的暫存區容易滿出來，做到一半就會忘記或被旁邊新出現的事物吸走注意力。`
+      },
+      {
+        id: `psi`,
+        name: `處理速度指數 (PSI)`,
+        score: 97,
+        pr: 42,
+        rangeLabel: `中等範圍`,
+        tier: `mid`,
+        ci: `95% 信賴區間：88–107`,
+        sub: `符號替代 10｜符號尋找 9`,
+        desc: `眼睛看符號、手跟著寫下答案的速度屬於一般中等水準（約在 42% 的位置）。這與他 136 分的思考速度差距高達 39 分！`,
+        life: `「想得很快、寫得很慢」讓他容易感到沒耐心，也是學校考試時經常寫不完考卷的重要原因。`
+      }
+    ];
+
+    const reasonData = [
+      {
+        title: `1. 內在能力落差：想得快，但手腳執行速度是一般水準`,
+        body: `越丞的「語文理解」高達 136 分（PR 99）、「流體推理」123 分（PR 94），但「工作記憶」是 109 分（PR 73），「處理速度」是 97 分（PR 42）。這兩者之間有非常大的落差！就像一台裝了頂級高速晶片、但印表機速度只有一般水準的電腦——腦袋早已想到很遠的地方，但手寫答案、抄寫、或快速掃描考卷的能力只跟一般同學差不多。`,
+        examples: [
+          `上課覺得沒興趣的科目很無聊，乾脆在位子上往後翻課本、做自己想做的事。`,
+          `考試時因為動作和手寫節奏跟不上思考，反而出現<strong>考卷寫不完</strong>的情形。`,
+          `做智力測驗時，遇到難題堅持度很高，但也會忍不住想提前翻頁看後面還有幾題。`
+        ]
+      },
+      {
+        title: `2. 注意力不穩定與過動衝動：容易分心、等不及、話停不下來`,
+        body: `電腦注意力測驗顯示，他並不是完全沒專注力，而是「注意力很不穩定」，特別在等待時間變長、刺激比較少的時候，大腦警覺度會明顯下滑；再加上過動與衝動特質，讓他想到什麼就立刻做、很難等別人說完或玩完。`,
+        examples: [
+          `回家叫他去廁所刷牙，他會繞到家裡各個角落查看、觸摸東西，最後才進廁所。`,
+          `老師叫全班翻開課本時，他會東看西看，總是拖到最後一個才完成。`,
+          `遊戲時常抱怨別人玩太久、希望馬上拿到想要的物品；在醫院等候較久時顯得不耐煩，熟了之後則變得很多話、很難打斷。`
+        ]
+      },
+      {
+        title: `3. 社交隱性規則與情緒適應：抓不到沒明說的規矩、心情起伏大`,
+        body: `他其實很想和人互動，但因為亞斯伯格特質，不太容易掌握生活與遊戲裡「沒講出來的規矩」；加上對於安排改變或挫折的耐受度較低，情緒一旦上來就需要時間消化。`,
+        examples: [
+          `玩「鬼抓人」時只顧著自己不被抓就跑得遠遠的，沒留意大家在遊戲中的互動。`,
+          `曾沒先問就拿老師或同學的物品，因為他直覺「對方應該會同意」。`,
+          `事情沒照預期順序走或約定沒做到時容易暴躁；但聊到最愛的大自然與科學又會興奮到跺腳、發出聲音。`
+        ]
+      },
+      {
+        title: `4. 三年級環境轉變：以前靠聰明可以應付，小三規矩變多了`,
+        body: `小學一、二年級時，老師要求的規則相對寬鬆，課業難度也比較低，越丞靠著聰明的理解力就能順利應付，因此在低年級時學校沒有反映任何問題。但升上三年級後，規範變多、學習節奏加快，原本的能力落差與專注挑戰就一口氣顯現出來。`,
+        examples: [
+          `低年級規則少，在學校看起來一切順利，讓大家以為問題不大。`,
+          `升上三年級後，集體指令變多、科目變深，沒有興趣的課就更容易坐不住或做自己的事。`,
+          `這也提醒我們：不是孩子突然變不乖，而是三年級的環境要求超出了他原本的負荷。`
+        ]
+      }
+    ];
+
+    const scenarioData = [
+      {
+        hard: `一次交代整串事情：「快點去廁所刷牙洗臉，順便把毛巾掛好、書包收一收準備睡覺！」——他走過去路上會被家裡其他東西吸走注意力，東摸摸西看看，大人催越多他越容易煩躁拖延。`,
+        help: `把步驟拆開，一次只給一個小指令：「越丞，現在先去拿牙刷喔！」等他拿好就立刻稱讚：「很棒！拿得很快！」再給下一個指令「現在擠牙膏開始刷牙」，用正向鼓勵陪他一步步完成。`
+      },
+      {
+        hard: `直接責罵他不禮貌：「你怎麼這樣偷拿別人東西，講過幾次了還不問！」——他其實只是誤以為別人會同意，被這樣罵會覺得委屈又聽不懂到底哪裡做錯。`,
+        help: `事後心平氣和用生活對話或角色扮演帶他練習：「如果同學沒先問你，就把你的科學書拿走，你心裡會怎麼樣？」陪他理解別人的感受，並教他具體的一句話：「下次想拿之前，要先問『請問我可以借看嗎？』」`
+      },
+      {
+        hard: `急著立刻說教或壓制：「不要再跺腳了！改一下時間有什麼好生氣的，講不聽嗎？」——他情緒正激動或挫折時，耳朵聽不進去道理，反而更容易越演越烈。`,
+        help: `給他一點轉彎與冷靜的空間：「我知道順序改了你不習慣，我們先休息五分鐘，等心情平復再繼續。」平常沒事時，也可以先預告變動，並一起練習「深呼吸」或「去客廳走走散步」幫心情降溫。`
+      }
+    ];
+
+    function renderWiscBars(activeIndex) {
+      const container = document.getElementById(`wisc-bars-container`);
+      if (!container) return;
+
+      container.innerHTML = wiscData.map(function(item, idx) {
+        const pct = Math.max(8, Math.min(100, ((item.score - 60) / 90) * 100));
+        const isSelected = idx === activeIndex;
+        return `
+          <button type="button"
+                  class="wisc-row-btn"
+                  aria-pressed="${isSelected ? `true` : `false`}"
+                  onclick="selectWisc(${idx})">
+            <div class="wisc-row-title">
+              <span>${item.name}</span>
+              <span class="chip" data-status="${item.tier === `mid` ? `watch` : `ok`}">${item.rangeLabel}</span>
+            </div>
+            <div class="wisc-row-score num">${item.score} 分 <small style="font-size: 0.7em; color: var(--on-surface-variant);">(PR ${item.pr})</small></div>
+            <div class="wisc-bar-track" aria-hidden="true">
+              <div class="wisc-ref-band"></div>
+              <div class="wisc-bar-fill" data-tier="${item.tier}" style="width: ${pct.toFixed(1)}%;"></div>
+            </div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function selectWisc(idx) {
+      const item = wiscData[idx];
+      if (!item) return;
+      renderWiscBars(idx);
+
+      const titleEl = document.getElementById(`wisc-detail-title`);
+      const ciEl = document.getElementById(`wisc-detail-ci`);
+      const subEl = document.getElementById(`wisc-detail-sub`);
+      const descEl = document.getElementById(`wisc-detail-desc`);
+      const lifeEl = document.getElementById(`wisc-detail-life`);
+      const cardEl = document.getElementById(`wisc-detail-card`);
+
+      if (titleEl) titleEl.textContent = `${item.name}：${item.score} 分（PR ${item.pr}，${item.rangeLabel}）`;
+      if (ciEl) ciEl.textContent = item.ci;
+      if (subEl) subEl.textContent = item.sub;
+      if (descEl) descEl.textContent = item.desc;
+      if (lifeEl) lifeEl.textContent = item.life;
+      if (cardEl) {
+        cardEl.setAttribute(`data-status`, item.tier === `mid` ? `watch` : `ok`);
+      }
+    }
+
+    function selectReason(idx, btnEl) {
+      const item = reasonData[idx];
+      if (!item) return;
+
+      const allBtns = document.querySelectorAll(`.reason-btn`);
+      allBtns.forEach(function(b) {
+        b.setAttribute(`aria-selected`, `false`);
+      });
+      if (btnEl) btnEl.setAttribute(`aria-selected`, `true`);
+
+      const titleEl = document.getElementById(`reason-panel-title`);
+      const bodyEl = document.getElementById(`reason-panel-body`);
+      const exEl = document.getElementById(`reason-panel-examples`);
+
+      if (titleEl) titleEl.textContent = item.title;
+      if (bodyEl) bodyEl.textContent = item.body;
+      if (exEl) {
+        exEl.innerHTML = item.examples.map(function(ex) {
+          return `<li>${ex}</li>`;
+        }).join(``);
+      }
+    }
+
+    function switchAttentionView(mode) {
+      const btnCpt = document.getElementById(`btn-cpt`);
+      const btnK9 = document.getElementById(`btn-k9`);
+      const panelCpt = document.getElementById(`panel-cpt`);
+      const panelK9 = document.getElementById(`panel-k9`);
+
+      if (!btnCpt || !btnK9 || !panelCpt || !panelK9) return;
+
+      if (mode === `cpt`) {
+        btnCpt.setAttribute(`aria-pressed`, `true`);
+        btnK9.setAttribute(`aria-pressed`, `false`);
+        panelCpt.style.display = `block`;
+        panelK9.style.display = `none`;
+      } else {
+        btnCpt.setAttribute(`aria-pressed`, `false`);
+        btnK9.setAttribute(`aria-pressed`, `true`);
+        panelCpt.style.display = `none`;
+        panelK9.style.display = `block`;
+      }
+    }
+
+    function selectScenario(idx) {
+      const sc = scenarioData[idx];
+      if (!sc) return;
+
+      for (let i = 0; i < scenarioData.length; i++) {
+        const b = document.getElementById(`sc-btn-${i}`);
+        if (b) b.setAttribute(`aria-pressed`, i === idx ? `true` : `false`);
+      }
+
+      const hardEl = document.getElementById(`sc-hard-text`);
+      const helpEl = document.getElementById(`sc-help-text`);
+      if (hardEl) hardEl.textContent = sc.hard;
+      if (helpEl) helpEl.textContent = sc.help;
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      renderWiscBars(0);
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      const reveals = document.querySelectorAll(`.reveal`);
+      if (`IntersectionObserver` in window) {
+        const obs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add(`is-visible`);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function(el) { obs.observe(el); });
+      } else {
+        reveals.forEach(function(el) { el.classList.add(`is-visible`); });
+      }
+    });
+  </script>
+</body>
+</html>
